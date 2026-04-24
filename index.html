@@ -22,7 +22,8 @@
       --tag-text:   #2070c8;
     }
 
-     [data-theme="dark"] {
+   
+    [data-theme="dark"] {
       --blue:           #4a9eff;
       --blue-light:     #1a2d45;
       --blue-dim:       #2a4a6e;
@@ -37,6 +38,7 @@
       --tag-text:       #4a9eff;
     }
     
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -48,6 +50,7 @@
       align-items: flex-start;
       justify-content: center;
       padding: 20px;
+      transition: background 0.2s, color 0.2s; /* DARK MODE ADDITION */
     }
 
     .widget {
@@ -232,6 +235,7 @@
       color: var(--blue);
     }
 
+   
     .theme-btn {
       display: inline-flex;
       align-items: center;
@@ -251,6 +255,7 @@
       border-color: var(--blue-dim);
       color: var(--blue);
     }
+    
 
     /* ── Loading skeleton ───────────────────────────────── */
     .skeleton {
@@ -275,11 +280,13 @@
       <span id="status-text">Checking...</span>
     </span>
     <span class="server-address" id="server-address">—</span>
+    <!-- DARK MODE ADDITION: toggle button -->
     <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle dark mode">
       <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
       </svg>
     </button>
+    <!-- END DARK MODE ADDITION -->
   </div>
 
   <!-- Loading state -->
@@ -339,16 +346,17 @@
   const SERVER_TYPE    = "java";                 // "java" or "bedrock"
   // ──────────────────────────────────────────────────────────────
 
+  
   const sunIcon  = `<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 5a7 7 0 1 0 0 14A7 7 0 0 0 12 5z"/>`;
   const moonIcon = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
- 
+
   function toggleTheme() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
     document.getElementById("theme-icon").innerHTML = isDark ? moonIcon : sunIcon;
     localStorage.setItem("mc-widget-theme", isDark ? "light" : "dark");
   }
- 
+
   // Apply saved theme on load
   const savedTheme = localStorage.getItem("mc-widget-theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
